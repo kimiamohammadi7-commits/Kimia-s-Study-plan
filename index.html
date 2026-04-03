@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #fdf8f9;
+    --surface2: #f9f0f3;
+    --border: #f0dde3;
+    --border2: #e8c8d2;
+    --text: #1a0a0f;
+    --text2: #7a4a58;
+    --text3: #b88898;
+    --text4: #d4aab8;
+    --pink: #c8547a;
+    --pink-light: #f2d0db;
+    --pink-mid: #e8a0b8;
+    --pink-deep: #a03060;
+    --c443: #7a4898;
+    --c412: #c8547a;
+    --c410: #387860;
+    --cnsci: #3860a8;
+    --crecall: #a86828;
+    --cmemo: #888888;
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    min-height: 100vh;
+    line-height: 2;
+    font-size: 13px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .logo {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--pink-deep);
+    letter-spacing: 0.01em;
+    font-style: italic;
+  }
+  .header-date { font-size: 12px; color: var(--text3); }
+
+  .exam-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .exam-pill {
+    font-size: 11px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    color: var(--pink);
+    background: var(--surface);
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 660px; margin: 0 auto; padding: 48px 28px 140px; }
+
+  /* ── DAY INPUT ── */
+  .day-input-screen { display: flex; flex-direction: column; gap: 36px; padding-top: 32px; }
+  .day-input-screen h2 {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+  }
+  .day-input-screen h2 em { color: var(--pink); font-style: italic; font-weight: 400; }
+  .day-input-screen p { font-size: 13px; color: var(--text3); line-height: 2; }
+
+  .day-input-wrap { display: flex; gap: 8px; align-items: center; max-width: 380px; }
+  .day-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 2;
+  }
+  .day-input:focus { border-color: var(--pink); }
+  .day-input::placeholder { color: var(--text4); font-style: italic; }
+
+  .btn {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 9px 16px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-style: italic;
+  }
+  .btn-ghost:hover { border-color: var(--pink-mid); color: var(--pink); }
+
+  .btn-end {
+    background: var(--pink-deep);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 9px 20px;
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .btn-end:hover { opacity: 0.8; }
+
+  .quick-days { display: flex; gap: 6px; flex-wrap: wrap; max-width: 480px; }
+  .quick-day {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: 'Lora', serif;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.12s;
+    line-height: 2;
+  }
+  .quick-day:hover { border-color: var(--pink-mid); color: var(--pink); background: var(--surface2); }
+  .quick-day.off-day { color: var(--text4); cursor: default; }
+  .quick-day.off-day:hover { border-color: var(--border); color: var(--text4); background: var(--surface); }
+  .quick-day.exam-day { color: var(--pink-deep); border-color: var(--pink-light); font-style: italic; }
+
+  /* ── DAY VIEW ── */
+  .day-view { display: flex; flex-direction: column; gap: 32px; }
+
+  .day-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-title { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); line-height: 1.4; }
+  .day-subtitle { font-size: 12px; color: var(--text3); line-height: 2; font-style: italic; }
+
+  .day-stats { display: flex; gap: 28px; }
+  .stat { text-align: right; }
+  .stat-val { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; color: var(--pink); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; font-style: italic; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-bottom: 8px; font-style: italic; line-height: 2; }
+  .progress-bar-bg { height: 2px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--pink); border-radius: 99px; transition: width 0.35s ease; }
+
+  /* ── COURSE PROGRESS ── */
+  .overall-progress {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .course-prog-name { font-size: 11px; color: var(--text3); margin-bottom: 6px; font-style: italic; }
+  .course-prog-bar-bg { height: 2px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+  .course-prog-bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s; }
+  .fill-443 { background: var(--c443); }
+  .fill-412 { background: var(--c412); }
+  .fill-410 { background: var(--c410); }
+  .fill-nsci { background: var(--cnsci); }
+  .course-prog-count { font-size: 11px; color: var(--text3); }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-style: italic;
+    letter-spacing: 0.03em;
+    margin-bottom: -20px;
+  }
+
+  /* ── BLOCKS ── */
+  .blocks-list { display: flex; flex-direction: column; gap: 0; }
+
+  .block-card { border-radius: var(--radius); transition: background 0.1s; }
+  .block-card:hover { background: var(--surface); }
+  .block-card.done .block-content { color: var(--text4); text-decoration: line-through; }
+  .block-card.done .block-time { color: var(--text4); }
+  .block-card.carried { background: #fff8f0; }
+  .block-card.carried:hover { background: #fef2e8; }
+
+  .block-inner { display: flex; align-items: flex-start; gap: 14px; padding: 12px 6px; }
+
+  .block-check {
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border2);
+    flex-shrink: 0;
+    margin-top: 5px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.12s;
+    background: transparent;
+  }
+  .block-check:hover { border-color: var(--pink); }
+  .block-check.checked { background: var(--pink); border-color: var(--pink); }
+  .block-check.checked::after { content: ''; display: block; width: 4px; height: 7px; border: 1.5px solid #fff; border-top: none; border-left: none; transform: rotate(45deg) translateY(-1px); }
+
+  .block-meta { flex: 1; min-width: 0; }
+  .block-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+
+  .course-tag {
+    font-size: 10px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    padding: 1px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    border: 1px solid;
+  }
+  .tag-443 { color: var(--c443); border-color: #d8ccee; background: #f5f2fc; }
+  .tag-412 { color: var(--c412); border-color: var(--pink-light); background: var(--surface2); }
+  .tag-410 { color: var(--c410); border-color: #c0ddd0; background: #f0f9f4; }
+  .tag-nsci { color: var(--cnsci); border-color: #c0d0ee; background: #f0f4fc; }
+  .tag-recall { color: var(--crecall); border-color: #e8d8b0; background: #fdf8ee; }
+  .tag-memo { color: var(--cmemo); border-color: var(--border); background: var(--surface); }
+  .tag-rest { color: var(--text3); border-color: var(--border); background: var(--surface); }
+
+  .carried-badge {
+    font-size: 10px;
+    font-style: italic;
+    color: var(--crecall);
+    border: 1px solid #e8d8b0;
+    background: #fdf8ee;
+    padding: 1px 7px;
+    border-radius: 20px;
+  }
+
+  .block-content { font-size: 13px; color: var(--text); line-height: 2; }
+  .block-time { font-size: 11px; color: var(--text3); line-height: 2; font-style: italic; }
+
+  /* ── BOTTOM BAR ── */
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 14px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; z-index: 100;
+  }
+  .bottom-left { font-size: 12px; color: var(--text3); font-style: italic; }
+  .bottom-left strong { color: var(--pink); font-style: normal; }
+  .bottom-right { display: flex; gap: 8px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,10,15,0.18);
+    z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    max-width: 440px; width: 100%;
+    max-height: 80vh; overflow-y: auto;
+    box-shadow: 0 8px 40px rgba(200,84,122,0.08);
+  }
+  .modal h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.01em; line-height: 1.6; }
+  .modal p { font-size: 13px; color: var(--text2); margin-bottom: 24px; line-height: 2; }
+  .modal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 28px; }
+  .modal-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px; color: var(--text2);
+    display: flex; align-items: center; gap: 10px;
+    line-height: 2; font-style: italic;
+  }
+  .modal-item-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 76px; left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--pink-deep); color: #fff;
+    padding: 9px 20px; border-radius: 20px;
+    font-size: 12px; font-style: italic;
+    opacity: 0; transition: all 0.25s;
+    z-index: 300; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── BANNERS ── */
+  .off-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .off-banner .banner-icon { font-size: 22px; color: var(--pink-mid); }
+  .off-banner h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.6; }
+  .off-banner p { font-size: 13px; color: var(--text2); line-height: 2; font-style: italic; }
+
+  .work-banner {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .work-banner-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .work-banner-text { font-size: 12px; color: var(--text3); font-style: italic; line-height: 2; }
+
+  .exam-banner {
+    background: var(--surface2);
+    border: 1px solid var(--pink-light);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+  }
+  .exam-banner h3 { font-size: 17px; font-weight: 500; color: var(--pink-deep); margin-bottom: 4px; line-height: 1.6; font-style: italic; }
+  .exam-banner p { font-size: 13px; color: var(--text2); line-height: 2; }
+
+  .review-note {
+    font-size: 12px; color: var(--text3);
+    border-left: 2px solid var(--pink-light);
+    padding-left: 14px; line-height: 2; font-style: italic;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width:520px) {
+    .header { padding: 12px 16px; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .main { padding: 28px 16px 130px; }
+    .day-title { font-size: 20px; }
+    .bottom-bar { padding: 12px 16px; }
+    .modal { padding: 22px; }
+    .overall-progress { grid-template-columns: repeat(2,1fr); }
+    .exam-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo">study tracker</div>
+    <div class="header-date" id="headerDate"></div>
+  </div>
+  <div class="exam-pills">
+    <div class="exam-pill">443 · Apr 20</div>
+    <div class="exam-pill">412 · Apr 27</div>
+    <div class="exam-pill">410 · Apr 30</div>
+    <div class="exam-pill">NSCI · Apr 30</div>
+  </div>
+</header>
+
+<main class="main" id="mainArea"></main>
+
+<div class="bottom-bar" id="bottomBar" style="display:none">
+  <div class="bottom-left" id="bottomLeft"></div>
+  <div class="bottom-right">
+    <button class="btn-ghost" onclick="changeDay()">← change day</button>
+    <button class="btn-end" onclick="showEndDay()">end day</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SCHEDULE = {
+  "2026-04-07":{label:"Mon Apr 7",type:"study",totalH:7.5,blocks:[
+    {id:"b04071",course:"443",tag:"443",title:"Intro",time:"8:00–9:30",desc:"443 — Lecture: Intro"},
+    {id:"b04072",course:"443",tag:"443",title:"L1",time:"9:55–11:25",desc:"443 — Lecture L1"},
+    {id:"b04073",course:"NSCI",tag:"nsci",title:"Ch1 — Intro to Systems Neuroscience",time:"12:10–1:40",desc:"NSCI — Jan 6 & 8"},
+    {id:"b04074",course:"410",tag:"410",title:"Wk2 — Methods of Cognitive Neuroscience",time:"2:10–3:40",desc:"410 — Jan 12"},
+    {id:"b04075",course:"412",tag:"412",title:"Wk1–2 — Intro to Child Psychopath. + Theories",time:"4:05–5:35",desc:"412 — Ch1, Ch2, Ch3"},
+  ]},
+  "2026-04-08":{label:"Tue Apr 8",type:"off",workHours:"Work 12–5",note:"Listen to Mon memos on commute. Full rest day — no active study."},
+  "2026-04-09":{label:"Wed Apr 9",type:"study",totalH:7.5,blocks:[
+    {id:"b04091",course:"443",tag:"443",title:"L2",time:"8:00–9:30",desc:"443 — Lecture L2"},
+    {id:"b04092",course:"443",tag:"443",title:"L3",time:"9:55–11:25",desc:"443 — Lecture L3"},
+    {id:"b04093",course:"NSCI",tag:"nsci",title:"Ch12 — Somatosensory System",time:"12:10–1:40",desc:"NSCI — Jan 13 & 15"},
+    {id:"b04094",course:"412",tag:"412",title:"Wk3 — Research Methods Pt2 + ADHD Pt1",time:"2:10–3:40",desc:"412 — Ch4, Ch8"},
+    {id:"b04095",course:"410",tag:"410",title:"Wk3 — Plasticity & Phantom Limb",time:"4:05–5:35",desc:"410 — Jan 19"},
+  ]},
+  "2026-04-10":{label:"Thu Apr 10",type:"study",totalH:7.5,blocks:[
+    {id:"b04101",course:"443",tag:"443",title:"L4",time:"8:00–9:30",desc:"443 — Lecture L4"},
+    {id:"b04102",course:"443",tag:"443",title:"L5 — completes 443 MT1",time:"9:55–11:25",desc:"443 — Lecture L5"},
+    {id:"b04103",course:"NSCI",tag:"nsci",title:"Ch9 — Vision: The Eye I + II",time:"12:10–1:40",desc:"NSCI — Jan 20 & 22"},
+    {id:"b04104",course:"412",tag:"412",title:"Wk4 — ADHD Pt2 + Conduct Problems Pt1",time:"2:10–3:40",desc:"412 — Ch8 cont., Ch9"},
+    {id:"b04105",course:"410",tag:"410",title:"Wk4 — Blindsight",time:"4:05–5:35",desc:"410 — Jan 26"},
+  ]},
+  "2026-04-11":{label:"Fri Apr 11",type:"study",totalH:7.5,blocks:[
+    {id:"b04111",course:"443",tag:"443",title:"L6 — begins 443 MT2",time:"8:00–9:30",desc:"443 — Lecture L6"},
+    {id:"b04112",course:"443",tag:"443",title:"L8",time:"9:55–11:25",desc:"443 — Lecture L8"},
+    {id:"b04113",course:"NSCI",tag:"nsci",title:"Ch9 — Central Visual Pathways I + II",time:"12:10–1:40",desc:"NSCI — Jan 27 & 29"},
+    {id:"b04114",course:"412",tag:"412",title:"Wk5 — Conduct Problems Pt2 + Substance Use",time:"2:10–3:40",desc:"412 — Ch9 cont., Ch13"},
+    {id:"b04115",course:"410",tag:"410",title:"Wk5 — Temporal Lobe Function",time:"4:05–5:35",desc:"410 — Feb 2"},
+  ]},
+  "2026-04-12":{label:"Sat Apr 12",type:"work-study",workHours:"Work 8–2",totalH:3,blocks:[
+    {id:"b04121",course:"443",tag:"443",title:"L10",time:"2:45–4:15",desc:"443 — Lecture L10"},
+    {id:"b04122",course:"412",tag:"412",title:"Wk6–7 — Anxiety & OCD Pt1+2",time:"4:50–6:20",desc:"412 — Ch11"},
+  ]},
+  "2026-04-13":{label:"Sun Apr 13",type:"study",totalH:4.5,blocks:[
+    {id:"b04131",course:"443",tag:"443",title:"L11 — completes 443 MT2",time:"8:00–9:30",desc:"443 — Lecture L11"},
+    {id:"b04132",course:"NSCI",tag:"nsci",title:"Ch13 — Auditory System",time:"10:15–11:45",desc:"NSCI — Feb 3"},
+    {id:"b04133",course:"410",tag:"410",title:"Wk7 — Temporal Lobe Dysfunction",time:"12:30–2:00",desc:"410 — Feb 16"},
+  ]},
+  "2026-04-14":{label:"Mon Apr 14",type:"study",totalH:7.5,blocks:[
+    {id:"b04141",course:"443",tag:"443",title:"L13 — begins 443 post-MT2",time:"8:00–9:30",desc:"443 — Lecture L13"},
+    {id:"b04142",course:"443",tag:"443",title:"L14",time:"9:55–11:25",desc:"443 — Lecture L14"},
+    {id:"b04143",course:"NSCI",tag:"nsci",title:"Ch11 — Vestibular System",time:"12:10–1:40",desc:"NSCI — Feb 5"},
+    {id:"b04144",course:"412",tag:"412",title:"Wk8–9 — Depression & Bipolar Pt1+2",time:"2:10–3:40",desc:"412 — Ch10"},
+    {id:"b04145",course:"410",tag:"410",title:"Wk8 — Awareness & Attention",time:"4:05–5:35",desc:"410 — Feb 23"},
+  ]},
+  "2026-04-15":{label:"Tue Apr 15",type:"off",workHours:"Work 12–5",note:"Listen to Mon memos on commute. Full rest day — no active study."},
+  "2026-04-16":{label:"Wed Apr 16",type:"study",totalH:7.5,blocks:[
+    {id:"b04161",course:"443",tag:"443",title:"L15 — completes ALL 443 material",time:"8:00–9:30",desc:"443 — Lecture L15"},
+    {id:"b04162",course:"NSCI",tag:"nsci",title:"Ch16 + Ch17 — Lower & Upper Motor Control",time:"9:55–11:25",desc:"NSCI — Feb 10 & 12"},
+    {id:"b04163",course:"412",tag:"412",title:"Wk9 — Depression & Bipolar Pt3+4",time:"12:10–1:40",desc:"412 — Ch10 cont."},
+    {id:"b04164",course:"410",tag:"410",title:"Wk10 — Brain Development",time:"2:10–3:40",desc:"410 — Mar 9"},
+    {id:"b04165",course:"412",tag:"412",title:"Wk10 — Intellectual Disability Pt1+2",time:"4:05–5:35",desc:"412 — Ch5"},
+  ]},
+  "2026-04-17":{label:"Thu Apr 17",type:"study",totalH:7.5,blocks:[
+    {id:"b04171",course:"443",tag:"443",title:"443 full self-quiz — Intro through L15, no notes",time:"8:00–9:30",desc:"Simulate exam"},
+    {id:"b04172",course:"NSCI",tag:"nsci",title:"Ch18 + Ch19 — Basal Ganglia & Cerebellum",time:"9:55–11:25",desc:"NSCI — Feb 17–26"},
+    {id:"b04173",course:"412",tag:"412",title:"Wk11 — ASD Pt1+2",time:"12:10–1:40",desc:"412 — Ch6"},
+    {id:"b04174",course:"410",tag:"410",title:"Wk11 — Split Brain",time:"2:10–3:40",desc:"410 — Mar 16"},
+    {id:"b04175",course:"412",tag:"412",title:"Wk12 — Trauma Pt1+2",time:"4:05–5:35",desc:"412 — Ch12"},
+  ]},
+  "2026-04-18":{label:"Fri Apr 18",type:"review",reviewFor:"443",note:"443 review only — no new material. Intro → L1 → L2 → L3 → L4 → L5 → L6 → L8 → L10 → L11 → L13 → L14 → L15",blocks:[
+    {id:"b04181",course:"443",tag:"443",title:"Review pass 1 — lecture by lecture, slides only",time:"8:00–10:00",desc:"All 13 lectures"},
+    {id:"b04182",course:"443",tag:"recall",title:"Active recall — write key point per lecture, no notes",time:"10:00–10:40",desc:"Flag blanks"},
+    {id:"b04183",course:"443",tag:"443",title:"Review pass 2 — fix blanks only",time:"11:25–12:55",desc:"Gaps from recall only"},
+    {id:"b04184",course:"443",tag:"memo",title:"Record final 443 exam guide memo",time:"12:55–1:20",desc:"Your exam morning audio"},
+  ]},
+  "2026-04-19":{label:"Sat Apr 19",type:"work-review",workHours:"Work 8–2",reviewFor:"443",blocks:[
+    {id:"b04191",course:"443",tag:"443",title:"443 light skim — slides only",time:"2:45–4:00",desc:"After work"},
+    {id:"b04192",course:"443",tag:"recall",title:"10-question self-quiz across all 443 lectures",time:"4:00–4:30",desc:"Then sleep early"},
+  ]},
+  "2026-04-20":{label:"Mon Apr 20",type:"exam",exams:["443"],note:"Listen to 443 exam guide memo on the way in. No new studying this morning.",blocks:[
+    {id:"b04201",course:"412",tag:"412",title:"Wk13–14 — P-factor & Future Directions (after exam, if energy allows)",time:"After exam",desc:"412 — Apr 8 & 13"},
+  ]},
+  "2026-04-21":{label:"Tue Apr 21",type:"off",note:"Listen to 410 + NSCI memos. Full rest day."},
+  "2026-04-22":{label:"Wed Apr 22",type:"study",totalH:7.5,blocks:[
+    {id:"b04221",course:"412",tag:"412",title:"412 full self-quiz — all weeks, no notes",time:"8:00–9:30",desc:"Simulate exam"},
+    {id:"b04222",course:"412",tag:"412",title:"412 fix quiz blanks — targeted pass only",time:"9:55–11:25",desc:"Gaps only"},
+    {id:"b04223",course:"NSCI",tag:"nsci",title:"Ch27 + Ch28 — Cognitive Functions & Cortical States",time:"12:10–1:40",desc:"NSCI — Mar 17 & 19"},
+    {id:"b04224",course:"410",tag:"410",title:"Wk13 — Consciousness — completes ALL 410",time:"2:10–3:40",desc:"410 — Mar 30"},
+    {id:"b04225",course:"NSCI",tag:"nsci",title:"Ch29 + Ch30 — Attention & Memory",time:"4:05–5:35",desc:"NSCI — Mar 24 & 26"},
+  ]},
+  "2026-04-23":{label:"Thu Apr 23",type:"study",totalH:6,blocks:[
+    {id:"b04231",course:"NSCI",tag:"nsci",title:"Ch32 + Ch33 — Emotion & Thinking/Planning",time:"8:00–9:30",desc:"NSCI — Mar 31 & Apr 2"},
+    {id:"b04232",course:"NSCI",tag:"nsci",title:"Ch31 — Speech & Language I+II — completes ALL NSCI",time:"9:55–11:25",desc:"NSCI — Apr 7 & 9"},
+    {id:"b04233",course:"412",tag:"412",title:"412 second full review — fix remaining gaps",time:"12:10–1:40",desc:"All weeks"},
+    {id:"b04234",course:"410",tag:"410",title:"410 full review pass — all 9 lectures",time:"2:10–3:40",desc:"Wk2 → Wk13"},
+  ]},
+  "2026-04-24":{label:"Fri Apr 24",type:"review",reviewFor:"412 + 410 + NSCI",blocks:[
+    {id:"b04241",course:"412",tag:"412",title:"412 full review — Wk1 → Wk14, slides only",time:"8:00–10:30",desc:""},
+    {id:"b04242",course:"412",tag:"recall",title:"412 self-test — one key fact per disorder, no notes",time:"10:30–11:00",desc:""},
+    {id:"b04243",course:"NSCI",tag:"nsci",title:"NSCI light review — weak spots only",time:"12:00–1:30",desc:""},
+    {id:"b04244",course:"410",tag:"410",title:"410 light review — weak spots only",time:"1:30–2:30",desc:""},
+  ]},
+  "2026-04-25":{label:"Sat Apr 25",type:"review",reviewFor:"412",blocks:[
+    {id:"b04251",course:"412",tag:"412",title:"412 full review — Wk1 → Wk14 start to finish",time:"8:00–2:00",desc:"Slides only"},
+    {id:"b04252",course:"412",tag:"recall",title:"Active recall — key fact per disorder, no notes",time:"2:00–3:00",desc:"Flag anything still blank"},
+  ]},
+  "2026-04-26":{label:"Sun Apr 26",type:"review",reviewFor:"412",blocks:[
+    {id:"b04261",course:"412",tag:"412",title:"412 fix Sat blanks only + final self-quiz",time:"8:00–11:30",desc:"Done by noon"},
+    {id:"b04262",course:"412",tag:"memo",title:"Record final 412 exam guide memo",time:"11:30–12:00",desc:"Your exam morning audio"},
+  ]},
+  "2026-04-27":{label:"Mon Apr 27",type:"exam",exams:["412"],note:"Listen to 412 exam guide memo on the way in. No new studying this morning.",blocks:[
+    {id:"b04271",course:"rest",tag:"rest",title:"Rest after exam — 410 + NSCI already fully covered",time:"After exam",desc:""},
+  ]},
+  "2026-04-28":{label:"Tue Apr 28",type:"review",reviewFor:"410 + NSCI",note:"Exception Tuesday — review only, no new material.",blocks:[
+    {id:"b04281",course:"410",tag:"410",title:"410 full review — Wk2→Wk3→Wk4→Wk5→Wk7→Wk8→Wk10→Wk11→Wk13",time:"8:00–10:30",desc:"9 lectures, slides only"},
+    {id:"b04282",course:"410",tag:"recall",title:"410 self-test — key patient + key finding per lecture",time:"10:30–11:00",desc:""},
+    {id:"b04283",course:"NSCI",tag:"nsci",title:"NSCI full review — Ch1 through Ch31",time:"12:00–3:30",desc:"Slides only"},
+    {id:"b04284",course:"NSCI",tag:"recall",title:"NSCI self-test — system → pathway → concept per chapter",time:"3:30–4:00",desc:"Flag blanks for Wed"},
+  ]},
+  "2026-04-29":{label:"Wed Apr 29",type:"review",reviewFor:"410 + NSCI",blocks:[
+    {id:"b04291",course:"410",tag:"410",title:"410 fix Tue blanks — targeted pass only",time:"8:00–9:30",desc:""},
+    {id:"b04292",course:"NSCI",tag:"nsci",title:"NSCI fix Tue blanks — targeted pass only",time:"10:00–11:30",desc:""},
+    {id:"b04293",course:"both",tag:"recall",title:"10 mixed questions across 410 + NSCI — done",time:"11:30–12:00",desc:""},
+  ]},
+  "2026-04-30":{label:"Wed Apr 30",type:"exam",exams:["410","NSCI"],note:"Listen to 410 + NSCI summary memos on the way in. You're done after this.",blocks:[]}
+};
+
+const COURSE_TOTALS={"443":13,"412":13,"410":9,"NSCI":15};
+const QUICK_DATES=Object.keys(SCHEDULE);
+let state={currentDate:null,completed:{},dayBlocks:{}};
+
+function saveState(){localStorage.setItem('stt26b',JSON.stringify(state));}
+function loadState(){try{const s=localStorage.getItem('stt26b');if(s)state=JSON.parse(s);}catch(e){}}
+
+const ALIASES={"7":"2026-04-07","apr 7":"2026-04-07","april 7":"2026-04-07","mon":"2026-04-07","monday":"2026-04-07","8":"2026-04-08","apr 8":"2026-04-08","april 8":"2026-04-08","tue":"2026-04-08","tuesday":"2026-04-08","9":"2026-04-09","apr 9":"2026-04-09","wed":"2026-04-09","wednesday":"2026-04-09","10":"2026-04-10","apr 10":"2026-04-10","thu":"2026-04-10","thursday":"2026-04-10","11":"2026-04-11","apr 11":"2026-04-11","fri":"2026-04-11","friday":"2026-04-11","12":"2026-04-12","apr 12":"2026-04-12","sat":"2026-04-12","saturday":"2026-04-12","13":"2026-04-13","apr 13":"2026-04-13","sun":"2026-04-13","sunday":"2026-04-13","14":"2026-04-14","apr 14":"2026-04-14","15":"2026-04-15","apr 15":"2026-04-15","16":"2026-04-16","apr 16":"2026-04-16","17":"2026-04-17","apr 17":"2026-04-17","18":"2026-04-18","apr 18":"2026-04-18","19":"2026-04-19","apr 19":"2026-04-19","20":"2026-04-20","apr 20":"2026-04-20","21":"2026-04-21","apr 21":"2026-04-21","22":"2026-04-22","apr 22":"2026-04-22","23":"2026-04-23","apr 23":"2026-04-23","24":"2026-04-24","apr 24":"2026-04-24","25":"2026-04-25","apr 25":"2026-04-25","26":"2026-04-26","apr 26":"2026-04-26","27":"2026-04-27","apr 27":"2026-04-27","28":"2026-04-28","apr 28":"2026-04-28","29":"2026-04-29","apr 29":"2026-04-29","30":"2026-04-30","apr 30":"2026-04-30"};
+
+function resolveDate(input){
+  const raw=input.trim().toLowerCase();
+  if(raw==="today"){const n=new Date();const k=`2026-04-${String(n.getDate()).padStart(2,'0')}`;return SCHEDULE[k]?k:null;}
+  if(ALIASES[raw])return ALIASES[raw];
+  const m=raw.match(/(?:apr(?:il)?\.?\s*)(\d{1,2})/);
+  if(m){const k=`2026-04-${m[1].padStart(2,'0')}`;return SCHEDULE[k]?k:null;}
+  if(/^\d{1,2}$/.test(raw)){const k=`2026-04-${raw.padStart(2,'0')}`;return SCHEDULE[k]?k:null;}
+  return null;
+}
+
+function getBlocksForDate(dk){
+  const base=(SCHEDULE[dk]?.blocks||[]).map(b=>({...b}));
+  const carried=(state.dayBlocks[dk]||[]).filter(b=>b.carried);
+  return[...carried,...base];
+}
+
+function findBlockCourse(id){
+  for(const dk of QUICK_DATES){const b=(SCHEDULE[dk]?.blocks||[]).find(b=>b.id===id);if(b)return b.course;}
+  for(const dk of Object.keys(state.dayBlocks||{})){const b=(state.dayBlocks[dk]||[]).find(b=>b.id===id&&b.carried);if(b)return b.course;}
+  return null;
+}
+
+function init(){
+  loadState();
+  document.getElementById('headerDate').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+  renderDayInput();
+}
+
+function renderDayInput(){
+  state.currentDate=null;
+  document.getElementById('bottomBar').style.display='none';
+  document.getElementById('mainArea').innerHTML=`
+    <div class="day-input-screen">
+      <div>
+        <h2>What day is it?<br><em>Tell me and I'll load your schedule.</em></h2>
+        <p style="margin-top:4px">Type "Apr 14", "14", "today", or click a date below.</p>
+      </div>
+      <div class="day-input-wrap">
+        <input class="day-input" id="dayInputField" type="text" placeholder="e.g. Apr 14 or today" autocomplete="off"/>
+        <button class="btn" onclick="submitDay()">go</button>
+      </div>
+      <div>
+        <p style="margin-bottom:10px;font-size:11px;color:var(--text4);font-style:italic">April 2026</p>
+        <div class="quick-days">
+          ${QUICK_DATES.map(d=>{
+            const day=SCHEDULE[d];
+            const isOff=day.type==='off';
+            const isExam=day.type==='exam';
+            const label=day.label.split(' ').slice(1).join(' ');
+            return`<div class="quick-day${isOff?' off-day':''}${isExam?' exam-day':''}" onclick="loadDate('${d}')">${label}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  const inp=document.getElementById('dayInputField');
+  if(inp){inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')submitDay();});}
+}
+
+function submitDay(){
+  const inp=document.getElementById('dayInputField');
+  if(!inp)return;
+  const dk=resolveDate(inp.value);
+  if(!dk){showToast('Not found — try "Apr 14" or just "14"');return;}
+  loadDate(dk);
+}
+
+function loadDate(dk){state.currentDate=dk;saveState();renderDayView(dk);}
+
+function renderDayView(dk){
+  const day=SCHEDULE[dk];
+  if(!day)return;
+  const all=getBlocksForDate(dk);
+  const done=all.filter(b=>state.completed[b.id]).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  const isOff=day.type==='off';
+  let c='';
+
+  if(day.type==='exam'){
+    c+=`<div class="exam-banner"><h3>Exam — ${day.exams.join(' + ')}</h3><p>${day.note||''}</p></div>`;
+    if(all.length) c+=`<div class="section-label" style="margin-top:4px">After exam</div><div class="blocks-list">${all.map(renderBlock).join('')}</div>`;
+    else c+=`<div class="off-banner" style="margin-top:16px"><div class="banner-icon">—</div><h3>Go do it.</h3><p>Memo on the way in. Trust the prep.</p></div>`;
+  } else if(day.type==='off'){
+    c+=`<div class="off-banner"><div class="banner-icon">·</div><h3>${day.workHours?day.workHours+' · ':''}Rest day</h3><p>${day.note||'No active studying. Passive listening only.'}</p></div>`;
+  } else if(day.type==='work-study'){
+    c+=`<div class="work-banner"><div><div class="work-banner-label">${day.workHours}</div><div class="work-banner-text">Passive listening on commute → study after</div></div></div>`;
+    c+=`<div class="section-label">After work</div><div class="blocks-list">${all.map(renderBlock).join('')}</div>`;
+  } else if(day.type==='work-review'){
+    c+=`<div class="work-banner"><div><div class="work-banner-label">${day.workHours}</div><div class="work-banner-text">Passive listening on commute → review after</div></div></div>`;
+    c+=`<div class="section-label">${day.reviewFor} review — after work</div><div class="blocks-list">${all.map(renderBlock).join('')}</div>`;
+  } else if(day.type==='review'){
+    if(day.note) c+=`<div class="review-note">${day.note}</div>`;
+    c+=`<div class="section-label">Review — ${day.reviewFor}</div><div class="blocks-list">${all.map(renderBlock).join('')}</div>`;
+  } else {
+    c+=`<div class="section-label">${all.length} lectures · ${day.totalH}h</div><div class="blocks-list">${all.map(renderBlock).join('')}</div>`;
+  }
+
+  document.getElementById('mainArea').innerHTML=`
+    <div class="day-view">
+      <div class="day-header">
+        <div>
+          <div class="day-title">${day.label}</div>
+          <div class="day-subtitle">${day.type==='exam'?'exam day':day.type==='off'?'rest day':day.type.includes('review')?'review day':`study day · ${day.totalH||''}h`}</div>
+        </div>
+        ${!isOff&&all.length?`<div class="day-stats"><div class="stat"><div class="stat-val">${done}/${all.length}</div><div class="stat-label">done</div></div><div class="stat"><div class="stat-val">${pct}%</div><div class="stat-label">complete</div></div></div>`:''}
+      </div>
+      ${!isOff&&all.length?`<div class="progress-wrap"><div class="progress-label"><span>today's progress</span><span id="progressLabel">${done} of ${all.length}</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:${pct}%"></div></div></div>`:''}
+      <div class="overall-progress">${renderCourseProgress()}</div>
+      ${c}
+    </div>`;
+
+  document.getElementById('bottomBar').style.display='flex';
+  updateBottomLeft(all);
+}
+
+function renderCourseProgress(){
+  const done={"443":0,"412":0,"410":0,"NSCI":0};
+  Object.keys(state.completed).forEach(id=>{if(!state.completed[id])return;const c=findBlockCourse(id);if(c&&done[c]!==undefined)done[c]++;});
+  return["443","412","410","NSCI"].map(c=>{
+    const d=Math.min(done[c],COURSE_TOTALS[c]);
+    const pct=Math.round(d/COURSE_TOTALS[c]*100);
+    return`<div class="course-prog"><div class="course-prog-name">${c}</div><div class="course-prog-bar-bg"><div class="course-prog-bar-fill fill-${c.toLowerCase()}" style="width:${pct}%"></div></div><div class="course-prog-count">${d}/${COURSE_TOTALS[c]}</div></div>`;
+  }).join('');
+}
+
+function renderBlock(b){
+  const done=state.completed[b.id];
+  const carried=b.carried;
+  const tagNames={"443":"443","412":"412","410":"410","nsci":"NSCI","recall":"recall","memo":"memo","rest":"rest"};
+  return`<div class="block-card${done?' done':''}${carried?' carried':''}" id="card-${b.id}"><div class="block-inner"><div class="block-check${done?' checked':''}" onclick="toggleBlock('${b.id}')"></div><div class="block-meta"><div class="block-top"><span class="course-tag tag-${b.tag||'rest'}">${tagNames[b.tag]||b.tag}</span>${carried?`<span class="carried-badge">carried</span>`:''}</div><div class="block-content">${b.title}</div><div class="block-time">${b.time||''}${b.desc&&b.desc!==b.title?' · '+b.desc:''}</div></div></div></div>`;
+}
+
+function updateBottomLeft(blocks){
+  const done=blocks.filter(b=>state.completed[b.id]).length;
+  const rem=blocks.length-done;
+  document.getElementById('bottomLeft').innerHTML=`<strong>${done}</strong> done &nbsp;·&nbsp; <strong>${rem}</strong> remaining`;
+}
+
+function toggleBlock(id){
+  state.completed[id]=!state.completed[id];
+  saveState();
+  const all=getBlocksForDate(state.currentDate);
+  const done=all.filter(b=>state.completed[b.id]).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  const card=document.getElementById(`card-${id}`);
+  if(card){card.classList.toggle('done',!!state.completed[id]);card.querySelector('.block-check').classList.toggle('checked',!!state.completed[id]);}
+  const fill=document.getElementById('progressFill');if(fill)fill.style.width=pct+'%';
+  const pl=document.getElementById('progressLabel');if(pl)pl.textContent=`${done} of ${all.length}`;
+  const sv=document.querySelectorAll('.stat-val');if(sv[0])sv[0].textContent=`${done}/${all.length}`;if(sv[1])sv[1].textContent=`${pct}%`;
+  updateBottomLeft(all);
+  if(pct===100)showToast('All done — great work today.');
+}
+
+function showEndDay(){
+  const dk=state.currentDate;
+  const all=getBlocksForDate(dk);
+  const undone=all.filter(b=>!state.completed[b.id]);
+  if(!undone.length){
+    document.getElementById('modalContent').innerHTML=`<h3>Day complete.</h3><p>Every block done. Rest up.</p><div class="modal-actions"><button class="btn" onclick="closeModal();changeDay()">Start new day</button></div>`;
+    document.getElementById('modalOverlay').classList.remove('hidden');return;
+  }
+  const next=findNextStudyDay(dk);
+  const nextLabel=next?SCHEDULE[next].label:'the next study day';
+  const dotColors={"443":"var(--c443)","412":"var(--c412)","410":"var(--c410)","nsci":"var(--cnsci)","recall":"var(--crecall)","memo":"var(--cmemo)","rest":"var(--text3)"};
+  const tagNames={"443":"443","412":"412","410":"410","nsci":"NSCI","recall":"recall","memo":"memo","rest":"rest"};
+  document.getElementById('modalContent').innerHTML=`
+    <h3>End of day</h3>
+    <p>${undone.length} block${undone.length>1?'s':''} not completed. These will carry to <em>${nextLabel}</em>.</p>
+    <div class="modal-list">${undone.map(b=>`<div class="modal-item"><div class="modal-item-dot" style="background:${dotColors[b.tag]||'var(--text3)'}"></div>${tagNames[b.tag]||b.tag} — ${b.title}</div>`).join('')}</div>
+    <div class="modal-actions"><button class="btn-ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="confirmEndDay('${dk}','${next||''}')">Carry forward</button></div>`;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+
+function confirmEndDay(from,to){
+  const all=getBlocksForDate(from);
+  const undone=all.filter(b=>!state.completed[b.id]);
+  if(to&&SCHEDULE[to]){
+    if(!state.dayBlocks[to])state.dayBlocks[to]=[];
+    state.dayBlocks[to]=state.dayBlocks[to].filter(b=>b.carriedFrom!==from);
+    undone.forEach(b=>state.dayBlocks[to].push({...b,carried:true,carriedFrom:from}));
+  }
+  saveState();closeModal();
+  showToast(`${undone.length} block${undone.length>1?'s':''} carried to ${to?SCHEDULE[to].label:'next day'}`);
+  setTimeout(()=>changeDay(),700);
+}
+
+function findNextStudyDay(from){
+  const idx=QUICK_DATES.indexOf(from);
+  for(let i=idx+1;i<QUICK_DATES.length;i++){if(SCHEDULE[QUICK_DATES[i]]?.type!=='off')return QUICK_DATES[i];}
+  return null;
+}
+
+function changeDay(){state.currentDate=null;renderDayInput();}
+function closeModal(){document.getElementById('modalOverlay').classList.add('hidden');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+init();
+</script>
+</body>
+</html>
